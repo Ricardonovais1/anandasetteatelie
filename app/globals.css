@@ -40,6 +40,18 @@
   --color-tijolo-cl: #eeb996;
   --color-tijolo-pale: #f8e9de;
 
+  /* as quatro listras da marca antiga da Costura Afetiva (o cabeçalho em
+     zigue-zague verde, azul, amarelo e rosa), baixadas de saturação para
+     conversar com o linho. Os "-pale" são os fundos das dobras. */
+  --color-af-verde: #84b48f;
+  --color-af-verde-pale: #e3eee0;
+  --color-af-azul: #86bccb;
+  --color-af-azul-pale: #e0eef1;
+  --color-af-amarelo: #d9aa45;
+  --color-af-amarelo-pale: #f6ebcf;
+  --color-af-rosa: #d07d93;
+  --color-af-rosa-pale: #f6e1e5;
+
   /* petróleo — Modelagem Descomplicada */
   --color-petroleo: #234b48;
   --color-petroleo-2: #2f6a63;
@@ -268,6 +280,19 @@
       0 0 0 14px var(--color-linho),
       0 24px 50px -28px rgba(56, 64, 48, 0.55);
   }
+
+  /* Zigue-zague da Costura Afetiva: linhas em ziguezague empilhadas, como
+     no cabeçalho da página antiga. A cor vem de --zz. */
+  .zz {
+    --zz: var(--color-af-amarelo);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 10 5.5 4 11 10 16.5 4 22 10' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 22px 14px repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 10 5.5 4 11 10 16.5 4 22 10' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 22px 14px repeat;
+    background: var(--zz);
+  }
+  .zz-verde { --zz: var(--color-af-verde); }
+  .zz-azul { --zz: var(--color-af-azul); }
+  .zz-amarelo { --zz: var(--color-af-amarelo); }
+  .zz-rosa { --zz: var(--color-af-rosa); }
 
   /* Cartão de papel */
   .card-paper {

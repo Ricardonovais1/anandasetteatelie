@@ -45,7 +45,7 @@ export function BotaoCompra({
 }
 
 /** Linha de segurança que acompanha todo botão de compra. */
-function Microcopy({ oferta, claro = false }: { oferta: Oferta; claro?: boolean }) {
+export function Microcopy({ oferta, claro = false }: { oferta: Oferta; claro?: boolean }) {
   const cor = claro ? "text-linho/65" : "text-verde-3";
   return (
     <p className={`mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.82rem] ${cor}`}>
@@ -658,7 +658,11 @@ export function Professora({ curso }: { curso: Curso }) {
 
 /* --------------------------------------------------------- oferta ---- */
 
-export function OfertaBloco({ tema, oferta }: ComTema & { oferta: Oferta }) {
+export function OfertaBloco({
+  tema,
+  oferta,
+  titulo = "Tudo que está incluso",
+}: ComTema & { oferta: Oferta; titulo?: string }) {
   const t = temas[tema];
 
   return (
@@ -680,7 +684,7 @@ export function OfertaBloco({ tema, oferta }: ComTema & { oferta: Oferta }) {
               A oferta
             </p>
             <h2 data-reveal className="display-l mt-6 !text-linho">
-              Tudo que está incluso
+              {titulo}
             </h2>
             <ul className="mt-8 grid gap-3">
               {oferta.inclui.map((item, i) => (

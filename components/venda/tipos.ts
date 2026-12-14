@@ -36,7 +36,11 @@ export type Modulo = {
   texto?: string;
   /** Tópicos do módulo — aparecem quando o módulo é aberto. */
   aulas?: string[];
+  /** Foto do trabalho, para as páginas que mostram os módulos em cartões. */
+  imagem?: Imagem;
 };
+
+export type Imagem = { src: string; alt: string; w: number; h: number };
 
 export type Bonus = {
   titulo: string;

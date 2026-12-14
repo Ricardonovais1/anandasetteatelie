@@ -2,30 +2,75 @@ import type { Metadata } from "next";
 import Footer from "@/components/site/Footer";
 import Header from "@/components/site/Header";
 import Reveal from "@/components/site/Reveal";
-import { Citacao, Secao } from "@/components/jornada/Partes";
+import { Secao } from "@/components/jornada/Partes";
+import {
+  AfetivaHero,
+  AtividadesCartoes,
+  BeneficiosComFoto,
+  BonusComFoto,
+  CitacaoOcre,
+  ComoFuncionaComFoto,
+  DepoimentosZigZag,
+  EsperarComFoto,
+  FaixaMoldes,
+  FaixaZigZag,
+  OCursoTemBastidor,
+  ParaQuemAzul,
+  ProfessoraBastidor,
+  SobreComFoto,
+} from "@/components/venda/Afetiva";
 import {
   BarraCompra,
-  Beneficios,
-  Bonus,
   CtaFinal,
-  Depoimentos,
-  EsperarEAtuar,
   Faq,
   Garantia,
-  Modulos,
-  Numeros,
   OfertaBloco,
-  OQueTem,
   OutroCurso,
-  ParaQuem,
-  ParaQuemBloco,
-  Professora,
-  TextoLongo,
-  VendaHero,
 } from "@/components/venda/Partes";
 import { costuraCriancas as curso, modelagem } from "@/components/venda/dados";
 
 const tema = curso.tema;
+
+/* Fotos da página antiga (WordPress, 2020), em public/img/costura-afetiva/.
+   As fotos das atividades e dos bônus ficam em `dados.ts`, junto do texto. */
+const fotos = {
+  anandaESofia: {
+    src: "/img/costura-afetiva/ananda-e-sofia.webp",
+    alt: "Ananda e uma menina riscando um molde sobre o tecido na mesa do ateliê",
+    w: 1400,
+    h: 829,
+  },
+  dispositivos: {
+    src: "/img/costura-afetiva/mockup-dispositivos.webp",
+    alt: "O curso aberto num computador, num tablet e num celular",
+    w: 1400,
+    h: 1050,
+  },
+  almofada: {
+    src: "/img/costura-afetiva/almofada-arco-iris.webp",
+    alt: "Menina sorrindo com a almofada de arco-íris que costurou",
+    w: 553,
+    h: 571,
+  },
+  rosaNaMaquina: {
+    src: "/img/costura-afetiva/rosa-maquina.webp",
+    alt: "Menina concentrada costurando na máquina",
+    w: 500,
+    h: 375,
+  },
+  bastidor: {
+    src: "/img/costura-afetiva/bastidor-crescer.webp",
+    alt: "Bastidor com retalhos costurados e a palavra “crescer” bordada",
+    w: 800,
+    h: 883,
+  },
+  ananda: {
+    src: "/img/costura-afetiva/ananda-maquina.webp",
+    alt: "Ananda Sette sorrindo atrás de uma máquina de costura antiga e uma pilha de tecidos",
+    w: 360,
+    h: 360,
+  },
+};
 
 export const metadata: Metadata = {
   title: "Costura Afetiva para Crianças — curso online de costura na infância",
@@ -47,69 +92,46 @@ export default function CosturaAfetivaParaCriancas() {
     <>
       <Header solido />
       <main id="conteudo">
-        <VendaHero curso={curso} />
-        <Numeros tema={tema} itens={curso.numeros} />
-        <ParaQuemBloco
-          tema={tema}
-          texto={curso.paraQuem.texto}
-          prerequisito={curso.paraQuem.prerequisito}
-        />
+        {/* A ordem das dobras é a da página antiga. */}
+        <AfetivaHero curso={curso} />
 
-        {curso.sobre && (
-          <Secao tema={tema} eyebrow="O curso" titulo={curso.sobre.titulo}>
-            <TextoLongo tema={tema} prosa={curso.sobre} />
-          </Secao>
-        )}
+        <ParaQuemAzul texto={curso.paraQuem.texto} prerequisito={curso.paraQuem.prerequisito} />
 
-        <Citacao
-          tema={tema}
-          texto="Aulas de costura desenvolvem nas crianças o estado contemplativo e a beleza de viver o tempo presente."
-        />
+        {curso.sobre && <SobreComFoto prosa={curso.sobre} foto={fotos.anandaESofia} />}
 
-        {curso.comoFunciona && (
-          <Secao tema={tema} claro eyebrow="Como funciona" titulo={curso.comoFunciona.titulo}>
-            <TextoLongo tema={tema} prosa={curso.comoFunciona} />
-          </Secao>
-        )}
+        {curso.comoFunciona && <ComoFuncionaComFoto prosa={curso.comoFunciona} foto={fotos.dispositivos} />}
 
-        <Secao
-          tema={tema}
-          id="conteudo-do-curso"
-          eyebrow="O conteúdo"
+        <CitacaoOcre texto="Aulas de costura desenvolvem nas crianças o estado contemplativo e a beleza de viver o tempo presente." />
+
+        <AtividadesCartoes
           titulo={curso.tituloModulos}
           intro={curso.introModulos}
-        >
-          <Modulos tema={tema} itens={curso.modulos} />
-          <OQueTem tema={tema} itens={curso.oQueTem} />
-        </Secao>
+          itens={curso.modulos.slice(0, 4)}
+        />
+        <FaixaMoldes itens={curso.modulos.slice(4)} />
 
-        <Beneficios tema={tema} titulo={curso.beneficios.titulo} itens={curso.beneficios.itens} />
+        <EsperarComFoto esperar={curso.esperar} atuacao={curso.atuacao} foto={fotos.almofada} />
 
-        <Secao tema={tema} eyebrow="Depois do curso" titulo="Onde isso te leva">
-          <EsperarEAtuar tema={tema} esperar={curso.esperar} atuacao={curso.atuacao} />
-        </Secao>
+        <BeneficiosComFoto
+          titulo={curso.beneficios.titulo}
+          itens={curso.beneficios.itens}
+          foto={fotos.rosaNaMaquina}
+        />
 
-        <Secao
+        <OCursoTemBastidor nome={curso.nome} itens={curso.oQueTem} foto={fotos.bastidor} />
+
+        <BonusComFoto itens={curso.bonus} />
+
+        <DepoimentosZigZag itens={curso.depoimentos} />
+
+        <ProfessoraBastidor curso={curso} foto={fotos.ananda} />
+
+        <FaixaZigZag className="h-9 sm:h-11" />
+        <OfertaBloco
           tema={tema}
-          claro
-          eyebrow="Além das aulas"
-          titulo="Bônus inclusos"
-          intro="Material que amplia o curso e continua útil muito depois da última aula."
-        >
-          <Bonus tema={tema} itens={curso.bonus} />
-        </Secao>
-
-        <Secao tema={tema} eyebrow="Quem já participou" titulo="Depoimentos">
-          <Depoimentos tema={tema} itens={curso.depoimentos} />
-        </Secao>
-
-        <Secao tema={tema} claro eyebrow="Antes de decidir" titulo="Para quem é este curso">
-          <ParaQuem tema={tema} sim={curso.paraQuemSim} nao={curso.paraQuemNao} />
-        </Secao>
-
-        <Professora curso={curso} />
-
-        <OfertaBloco tema={tema} oferta={curso.oferta} />
+          oferta={curso.oferta}
+          titulo="O método completo, com os bônus, para sempre"
+        />
 
         <Garantia
           tema={tema}

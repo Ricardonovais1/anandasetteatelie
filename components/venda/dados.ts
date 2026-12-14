@@ -87,29 +87,35 @@ export const costuraCriancas: Curso = {
       titulo: "Atividades-chave",
       texto:
         "15 atividades essenciais detalhadas em vídeo-aulas, que cada professor pode desdobrar nas próprias criações.",
+      imagem: { src: "/img/costura-afetiva/bolsa-criativa.webp", alt: "Bolsa de algodão cru com aplicações de tecido estampado: árvore, casinha e círculos", w: 510, h: 440 },
     },
     {
       titulo: "Aprender brincando",
       texto: "Objetos lúdicos e jogos — a costura entrando pela porta da brincadeira.",
+      imagem: { src: "/img/costura-afetiva/frutinhas.webp", alt: "Fatia de melancia e cenoura costuradas em feltro", w: 900, h: 586 },
     },
     {
       titulo: "Treino da coordenação motora fina",
       texto: "Atividades introdutórias de pré-costura e pontos de bordado.",
+      imagem: { src: "/img/costura-afetiva/livrinho-bordados.webp", alt: "Livrinho de tecido com “Meus bordados” bordado em linha rosa e flores na capa", w: 800, h: 633 },
     },
     {
       titulo: "Criatividade",
       texto:
         "Vivência da cor, textura e materiais. Com costura à mão ou à máquina, fortalecendo o querer com o cultivo da beleza e da vontade criativa.",
+      imagem: { src: "/img/costura-afetiva/meadas.webp", alt: "Monte de meadas de linha colorida enroladas em prendedores de madeira", w: 291, h: 282 },
     },
     {
       titulo: "Moldes",
       texto:
         "PDF de todos os moldes das atividades exploradas no curso, para você baixar, imprimir e usar nas suas aulas sem complicação.",
+      imagem: { src: "/img/costura-afetiva/molde-gato.webp", alt: "Página de passo a passo ilustrado para costurar uma almofada de gato", w: 446, h: 465 },
     },
     {
       titulo: "Atividades extras",
       texto:
         "Trabalhos manuais que resgatam a poesia do feito à mão, para enriquecer ainda mais as suas aulas.",
+      imagem: { src: "/img/costura-afetiva/bonecas.webp", alt: "Bonequinhas de pano feitas com retalhos coloridos e linha preta", w: 579, h: 504 },
     },
   ],
   oQueTem: [
@@ -151,22 +157,19 @@ export const costuraCriancas: Curso = {
       titulo: "Aula com curadoria de conteúdos relacionados",
       texto:
         "Vídeo-aula com indicação de livros e vídeos sobre fiação, tecelagem, tintura natural, tipos de tecido e outros assuntos ligados à costura e à educação infantil na área dos trabalhos manuais.",
+      imagem: { src: "/img/costura-afetiva/bonus-curadoria.webp", alt: "Livros infantis sobre costura e trabalhos manuais com fita métrica e novelos", w: 524, h: 486 },
     },
     {
       titulo: "Conto expressão nas aulas de costura",
       texto:
         "Vídeo-aula em que a Ananda compartilha a técnica do conto expressão, desenvolvida por Claudine Bernardes e usada no livro “Contos que Curam”, do qual é coautora. Pequenos contos e histórias viram forma de se conectar com o mundo lúdico infantil e trabalhar habilidades socioemocionais.",
+      imagem: { src: "/img/costura-afetiva/bonus-conto.webp", alt: "Ananda contando a história do alfaiate, com tesoura e cesto de novelos na mesa", w: 500, h: 726 },
     },
     {
       titulo: "PAP de 4 atividades avançadas",
       texto:
         "Passo a passo em PDF de quatro atividades avançadas para você aplicar com os alunos depois do curso.",
-      imagem: {
-        src: "/img/aula-crianca.webp",
-        alt: "Ananda ensinando uma criança a costurar",
-        w: 1080,
-        h: 1080,
-      },
+      imagem: { src: "/img/costura-afetiva/bonus-gatos.webp", alt: "Duas almofadas de gato costuradas em tecido preto, vermelho e listrado", w: 500, h: 283 },
     },
   ],
   paraQuemSim: [
