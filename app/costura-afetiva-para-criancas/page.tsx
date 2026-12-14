@@ -126,10 +126,10 @@ export default function CosturaAfetivaParaCriancas() {
 
         <ProfessoraBastidor curso={curso} foto={fotos.ananda} />
 
-        <FaixaZigZag className="h-9 sm:h-11" />
         <OfertaBloco
           tema={tema}
           oferta={curso.oferta}
+          topo={<FaixaZigZag />}
           titulo="O método completo, com os bônus, para sempre"
         />
 

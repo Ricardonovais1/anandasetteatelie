@@ -662,19 +662,31 @@ export function OfertaBloco({
   tema,
   oferta,
   titulo = "Tudo que está incluso",
-}: ComTema & { oferta: Oferta; titulo?: string }) {
+  topo,
+}: ComTema & {
+  oferta: Oferta;
+  titulo?: string;
+  /** Ornamento no alto da seção, já sobre o fundo dela (ex.: a faixa em
+   *  zigue-zague da Costura Afetiva). Fica dentro da seção para não criar
+   *  emenda com o brilho do fundo. */
+  topo?: React.ReactNode;
+}) {
   const t = temas[tema];
 
   return (
     <section
       id="oferta"
-      className={`relative scroll-mt-24 overflow-hidden ${t.fundoEscuro} py-16 text-linho sm:py-20 lg:py-24`}
+      className={`relative scroll-mt-24 overflow-hidden ${t.fundoEscuro} ${
+        topo ? "pb-16 pt-4 sm:pb-20 lg:pb-24" : "py-16 sm:py-20 lg:py-24"
+      } text-linho`}
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-70"
         style={{ background: t.brilhoHero }}
       />
+
+      {topo && <div className="relative mb-10 sm:mb-14">{topo}</div>}
 
       <div className="u-container relative">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">

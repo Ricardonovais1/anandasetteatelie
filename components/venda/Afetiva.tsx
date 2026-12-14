@@ -34,12 +34,17 @@ const atraso = (ms: number) => ({ ["--reveal-delay" as string]: `${ms}ms` });
 
 /* ------------------------------------------------------- ornamentos ---- */
 
-/** A faixa de quatro painéis em zigue-zague do cabeçalho antigo. */
+/** A faixa de quatro painéis em zigue-zague do cabeçalho antigo.
+ *
+ *  Não tem fundo próprio: pousa sobre a cor da seção e se dissolve em
+ *  cima e embaixo. A altura é sempre um número inteiro de fileiras (14px
+ *  cada) — 4 no celular, 5 do tablet em diante — para nenhuma fileira
+ *  ficar cortada ao meio. */
 export function FaixaZigZag({ className = "" }: { className?: string }) {
   return (
-    <div aria-hidden="true" className={`grid grid-cols-4 bg-linho ${className}`}>
+    <div aria-hidden="true" className={`grid h-[56px] grid-cols-4 sm:h-[70px] ${className}`}>
       {cores.map((c) => (
-        <span key={c.nome} className={`zz ${c.zz} block h-full`} />
+        <span key={c.nome} className={`zz zz-funde-y ${c.zz} block h-full`} />
       ))}
     </div>
   );
@@ -47,7 +52,7 @@ export function FaixaZigZag({ className = "" }: { className?: string }) {
 
 /** Traço curto em zigue-zague, usado como sublinhado colorido. */
 function Ziguezague({ cor, className = "" }: { cor: (typeof cores)[number]; className?: string }) {
-  return <span aria-hidden="true" className={`zz ${cor.zz} block h-3.5 ${className}`} />;
+  return <span aria-hidden="true" className={`zz zz-funde-x ${cor.zz} block h-3.5 ${className}`} />;
 }
 
 /** O coração costurado da marca antiga, redesenhado. Sem `relative` na
@@ -176,7 +181,7 @@ export function AfetivaHero({ curso }: { curso: Curso }) {
         </div>
       </div>
 
-      <FaixaZigZag className="relative h-9 sm:h-11" />
+      <FaixaZigZag className="relative -mt-4 mb-2" />
     </section>
   );
 }
@@ -274,7 +279,7 @@ export function ComoFuncionaComFoto({ prosa, foto }: { prosa: Prosa; foto: Image
             data-reveal
             className="relative overflow-hidden rounded-[1.75rem] bg-af-amarelo-pale px-5 pb-6 pt-10 sm:px-8 lg:col-span-6"
           >
-            <Ziguezague cor={cores[2]} className="absolute inset-x-0 top-0 !h-5" />
+            <Ziguezague cor={cores[2]} className="absolute inset-x-8 top-5" />
             <Image
               src={foto.src}
               alt={foto.alt}
@@ -311,7 +316,7 @@ export function ComoFuncionaComFoto({ prosa, foto }: { prosa: Prosa; foto: Image
 export function CitacaoOcre({ texto }: { texto: string }) {
   return (
     <section className="relative overflow-hidden bg-af-amarelo py-16 sm:py-20 lg:py-24">
-      <span aria-hidden="true" className="zz absolute inset-0 opacity-25 [--zz:var(--color-linho)]" />
+      <span aria-hidden="true" className="zz zz-funde-y absolute inset-0 opacity-25 [--zz-borda:4rem] [--zz:var(--color-linho)]" />
       <div className="u-container relative text-center">
         <Aspas className="mx-auto h-8 w-8 text-verde opacity-50" />
         <blockquote
@@ -649,7 +654,7 @@ export function BonusComFoto({ itens }: { itens: Bonus[] }) {
 export function DepoimentosZigZag({ itens }: { itens: Depoimento[] }) {
   return (
     <section className="relative overflow-hidden bg-af-amarelo-pale py-16 sm:py-24 lg:py-28">
-      <span aria-hidden="true" className="zz zz-amarelo absolute inset-0 opacity-30" />
+      <span aria-hidden="true" className="zz zz-funde-y zz-amarelo absolute inset-0 opacity-30 [--zz-borda:6rem]" />
       <div className="u-container relative">
         <h2 data-reveal className="display-l mx-auto max-w-2xl text-center">
           Depoimentos de quem já participou

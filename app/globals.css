@@ -282,13 +282,40 @@
   }
 
   /* Zigue-zague da Costura Afetiva: linhas em ziguezague empilhadas, como
-     no cabeçalho da página antiga. A cor vem de --zz. */
+     no cabeçalho da página antiga. A cor vem de --zz.
+
+     Duas máscaras se cruzam: o desenho (um ladrilho de 22×14px) e um
+     degradê que dissolve as bordas. Sem o degradê, a borda corta uma
+     fileira no meio e parece acidente; com ele, o traço some aos poucos
+     e a faixa se funde com qualquer fundo, claro ou escuro.
+     --zz-borda é o comprimento do esmaecimento (0 = sem esmaecer) e
+     --zz-direcao, o sentido dele. */
   .zz {
     --zz: var(--color-af-amarelo);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 10 5.5 4 11 10 16.5 4 22 10' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 22px 14px repeat;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 10 5.5 4 11 10 16.5 4 22 10' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") 0 0 / 22px 14px repeat;
+    --zz-borda: 0px;
+    --zz-direcao: to bottom;
+    --zz-desenho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 10 5.5 4 11 10 16.5 4 22 10' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --zz-funde: linear-gradient(
+      var(--zz-direcao),
+      transparent,
+      #000 var(--zz-borda),
+      #000 calc(100% - var(--zz-borda)),
+      transparent
+    );
     background: var(--zz);
+    -webkit-mask-image: var(--zz-desenho), var(--zz-funde);
+    -webkit-mask-size: 22px 14px, 100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat;
+    -webkit-mask-composite: source-in;
+    mask-image: var(--zz-desenho), var(--zz-funde);
+    mask-size: 22px 14px, 100% 100%;
+    mask-repeat: repeat, no-repeat;
+    mask-composite: intersect;
   }
+  /* esmaece em cima e embaixo — faixas e texturas de fundo */
+  .zz-funde-y { --zz-borda: 32%; }
+  /* esmaece nas pontas — os traços curtos sob os títulos */
+  .zz-funde-x { --zz-direcao: to right; --zz-borda: 22%; }
   .zz-verde { --zz: var(--color-af-verde); }
   .zz-azul { --zz: var(--color-af-azul); }
   .zz-amarelo { --zz: var(--color-af-amarelo); }
