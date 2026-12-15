@@ -33,7 +33,7 @@ export const costuraCriancas: Curso = {
   /* Curto de propósito: o vídeo divide a primeira dobra com o texto.
      O parágrafo que saía daqui abre agora a seção "Sobre o que é". */
   chamadaHero: [
-    "Plantar a semente da costura e das poéticas manuais nos corações das crianças é o nosso propósito.",
+    "Plantar a semente da costura e das poéticas manuais nos corações.",
   ],
   destaquesHero: [
     "15 módulos em vídeo, do zero",
@@ -56,66 +56,79 @@ export const costuraCriancas: Curso = {
   paraQuem: {
     texto:
       "Pais, mães, educadores infantis, profissionais da costura e pessoas em geral que queiram se conectar com as crianças por meio dos fazeres manuais.",
-    prerequisito: "O pré-requisito é apenas querer!",
+    prerequisito: "O pré-requisito é apenas ~querer~!",
   },
+  /* Textos de "O que é esse curso?" e "Como funciona" reescritos pela
+     Ananda em 14/12/2026. Marcações: **negrito** e ~cursiva~. */
   sobre: {
-    titulo: "Sobre o que é este curso",
+    titulo: "O que é esse curso?",
     paragrafos: [
-      "Este é um curso sobre a costura na infância — mas é muito mais que isso. É uma poderosa ferramenta de conexão entre você e a sua criança.",
-      "A costura afetiva para crianças traz em sua estrutura a preocupação com uma infância saudável e implicada com a evolução desses pequenos seres de maneira integral. Ou seja: o pensamento, o sentimento e o fazer integrados em experiências ricas de significado.",
-      "Mas não se engane: não é um curso de entretenimento apenas. Os trabalhos manuais aqui propostos têm o intuito de auxiliar as crianças a superar desafios e proporcionar a elas atividades que exigem dedicação, disciplina e paciência, fortalecendo o querer e o pensamento lógico equilibrados com o cultivo da beleza e da vontade criativa.",
-      "É para quem quer desenvolver a costura com as crianças e não tem ideia de por onde começar. É para quem precisa despertar aquela alma costureira que há tempos anda adormecida. Tem muita diversão, conversa boa e mão na massa aqui!",
+      "Muito mais do que ensinar a costurar, este curso convida você a ~criar vínculos~, compartilhar experiências e contribuir para o desenvolvimento saudável e integral da criança por meio dos trabalhos manuais.",
+      "A Costura Afetiva para Crianças integra **o pensar, o sentir e o fazer** em atividades criativas e cheias de significado.",
+      "Entre fios, tecidos e descobertas, você aprenderá a conduzir experiências que estimulam:",
     ],
-    destaque: "É uma ferramenta de transformação. E de duração inestimada.",
+    lista: [
+      "A criatividade e a autonomia",
+      "A concentração e o raciocínio lógico",
+      "A coordenação motora",
+      "A paciência, a dedicação e a perseverança",
+      "A capacidade de superar desafios",
+      "A sensibilidade e o cultivo da beleza",
+      "O fortalecimento dos vínculos afetivos",
+    ],
+    destaque: "A costura é uma ferramenta de desenvolvimento e conexão.",
   },
   comoFunciona: {
-    titulo: "Como funciona",
-    paragrafos: [
-      "O Curso Costura Afetiva para Crianças é 100% on-line. São 15 módulos, que você pode assistir idealmente uma vez por semana — mas nada te impede de maratonar.",
-      "Vamos falar a respeito de educação infantil e da costura como forma de criação de vínculos entre pais e filhos, educadores e crianças, e de como desenvolver gradualmente a costura à mão e à máquina, aliadas à criatividade.",
-      "Cada módulo é composto de vídeo-aulas com projetos passo a passo e moldes para baixar e imprimir. E, nos conteúdos complementares, há várias atividades criativas com materiais que você encontra em casa, além de histórias que vão enriquecer ainda mais a conexão criança-educador-costura.",
-      "Não consegue acompanhar semanalmente? Não tem problema: todo o conteúdo fica disponível com acesso vitalício, para você colocar em prática no seu tempo, sem pressão.",
+    titulo: "100% online, ~no seu ritmo~ e com acesso vitalício!",
+    paragrafos: [],
+    lista: [
+      "**15 módulos:** aprendizado gradual e organizado, com sugestão de um módulo por semana.",
+      "**Videoaulas:** projetos de costura explicados passo a passo.",
+      "**Conteúdo pedagógico:** educação infantil e a costura como ferramenta de desenvolvimento e fortalecimento de vínculos afetivos.",
+      "**Aprendizado progressivo:** costura à mão e à máquina, aliadas à criatividade.",
+      "**Moldes:** disponíveis para baixar e imprimir.",
+      "**Atividades complementares:** propostas criativas com materiais que você tem em casa.",
+      "**Histórias:** para enriquecer as experiências e a conexão entre adultos e crianças.",
+      "**Acesso vitalício:** assista e revisite as aulas sempre que quiser.",
     ],
-    destaque:
-      "Aulas de costura desenvolvem nas crianças o estado contemplativo e a beleza de viver o tempo presente.",
+    fecho:
+      "Aprenda no seu tempo e transforme o aprendizado em experiências ~afetivas~ e significativas com as crianças!",
   },
   tituloModulos: "O que tem neste curso",
-  introModulos:
-    "O curso aborda 15 atividades essenciais detalhadas em vídeo-aulas, que podem ser desdobradas em criações de cada professor.",
   modulos: [
     {
       titulo: "Atividades-chave",
       texto:
         "15 atividades essenciais detalhadas em vídeo-aulas, que cada professor pode desdobrar nas próprias criações.",
-      imagem: { src: "/img/costura-afetiva/bolsa-criativa.webp", alt: "Bolsa de algodão cru com aplicações de tecido estampado: árvore, casinha e círculos", w: 510, h: 440 },
+      imagem: { src: "/img/costura-afetiva/bolsa-criativa.webp", alt: "Bolsa de algodão cru com aplicações de tecido estampado: árvore, casinha e círculos", w: 510, h: 440, recorte: true },
     },
     {
       titulo: "Aprender brincando",
       texto: "Objetos lúdicos e jogos — a costura entrando pela porta da brincadeira.",
-      imagem: { src: "/img/costura-afetiva/frutinhas.webp", alt: "Fatia de melancia e cenoura costuradas em feltro", w: 900, h: 586 },
+      imagem: { src: "/img/costura-afetiva/frutas-feltro.webp", alt: "Mãos de criança segurando melancia, cenoura e morango costurados em feltro", w: 1200, h: 675, pos: "22% 50%" },
     },
     {
       titulo: "Treino da coordenação motora fina",
       texto: "Atividades introdutórias de pré-costura e pontos de bordado.",
-      imagem: { src: "/img/costura-afetiva/livrinho-bordados.webp", alt: "Livrinho de tecido com “Meus bordados” bordado em linha rosa e flores na capa", w: 800, h: 633 },
+      imagem: { src: "/img/costura-afetiva/menina-bordado.webp", alt: "Menina sorrindo com o bastidor onde bordou alinhavo, ponto atrás, haste, correntinha, margarida, rosa e nó francês", w: 820, h: 1093, pos: "50% 62%" },
     },
     {
       titulo: "Criatividade",
       texto:
-        "Vivência da cor, textura e materiais. Com costura à mão ou à máquina, fortalecendo o querer com o cultivo da beleza e da vontade criativa.",
-      imagem: { src: "/img/costura-afetiva/meadas.webp", alt: "Monte de meadas de linha colorida enroladas em prendedores de madeira", w: 291, h: 282 },
+        "A costura convida a criança a experimentar, imaginar e transformar. Entre cores, fios e tecidos, ela descobre novas possibilidades, expressa sua individualidade e desenvolve a confiança em sua própria capacidade de criar.",
+      imagem: { src: "/img/costura-afetiva/meadas.webp", alt: "Monte de meadas de linha colorida enroladas em prendedores de madeira", w: 582, h: 564, recorte: true },
     },
     {
       titulo: "Moldes",
       texto:
-        "PDF de todos os moldes das atividades exploradas no curso, para você baixar, imprimir e usar nas suas aulas sem complicação.",
+        "PDF de todos os moldes das atividades exploradas no curso, para você baixar, imprimir e usar sem complicação.",
       imagem: { src: "/img/costura-afetiva/molde-gato.webp", alt: "Página de passo a passo ilustrado para costurar uma almofada de gato", w: 446, h: 465 },
     },
     {
       titulo: "Atividades extras",
       texto:
         "Trabalhos manuais que resgatam a poesia do feito à mão, para enriquecer ainda mais as suas aulas.",
-      imagem: { src: "/img/costura-afetiva/bonecas.webp", alt: "Bonequinhas de pano feitas com retalhos coloridos e linha preta", w: 579, h: 504 },
+      imagem: { src: "/img/costura-afetiva/bonecas-amarracao.webp", alt: "Mãos de crianças em roda em volta de bonequinhas feitas de retalhos coloridos amarrados com linha preta", w: 1100, h: 848 },
     },
   ],
   oQueTem: [
@@ -138,38 +151,38 @@ export const costuraCriancas: Curso = {
     ],
   },
   esperar: [
-    "Aprender uma didática lúdica e objetiva",
-    "Trocar experiências",
-    "Se empoderar do que você já possui latente dentro de você",
-    "Desenvolver novas capacidades",
+    "Desenvolver uma didática lúdica e objetiva",
+    "Potencializar o que você já sabe, aprendendo a aplicar de maneira mais assertiva",
   ],
   atuacao: {
-    titulo: "Com este curso você poderá atuar em",
+    titulo: "Com este curso você poderá atuar em:",
     itens: [
-      "Cursos no seu ateliê e em escolas regulares",
-      "Incrementando a sua didática artística",
-      "Oficinas curtas para eventos e festas infantis",
-      "Em casa, com os filhos e netos",
+      "Seu ateliê",
+      "Atividades em escolas regulares",
+      "Oficinas em eventos temáticos",
+      "Oficinas em festas infantis",
+      "Em casa, com filhos e netos",
     ],
   },
   bonus: [
     {
-      titulo: "Aula com curadoria de conteúdos relacionados",
+      titulo: "Entre fios, saberes e descobertas",
       texto:
-        "Vídeo-aula com indicação de livros e vídeos sobre fiação, tecelagem, tintura natural, tipos de tecido e outros assuntos ligados à costura e à educação infantil na área dos trabalhos manuais.",
-      imagem: { src: "/img/costura-afetiva/bonus-curadoria.webp", alt: "Livros infantis sobre costura e trabalhos manuais com fita métrica e novelos", w: 524, h: 486 },
+        "Uma vídeo-aula com uma curadoria especial de livros, vídeos e conteúdos complementares sobre fiação, tecelagem, tingimento natural, tipos de tecidos e outros saberes têxteis, além de referências sobre a importância dos trabalhos manuais na educação infantil.\n\nUm convite para ampliar conhecimentos, enriquecer o repertório criativo e descobrir novas possibilidades de experiências têxteis com as crianças.",
+      imagem: { src: "/img/costura-afetiva/livros-curadoria.webp", alt: "Livros sobre trabalhos manuais e contos, entre eles “Contos que Curam”, com algodão em rama, carretéis de linha, tesoura antiga e fita métrica", w: 900, h: 900, pos: "50% 45%" },
     },
     {
-      titulo: "Conto expressão nas aulas de costura",
+      titulo: "Costurando histórias e emoções",
+      subtitulo: "A técnica do Conto Expressão nas aulas de costura",
       texto:
-        "Vídeo-aula em que a Ananda compartilha a técnica do conto expressão, desenvolvida por Claudine Bernardes e usada no livro “Contos que Curam”, do qual é coautora. Pequenos contos e histórias viram forma de se conectar com o mundo lúdico infantil e trabalhar habilidades socioemocionais.",
-      imagem: { src: "/img/costura-afetiva/bonus-conto.webp", alt: "Ananda contando a história do alfaiate, com tesoura e cesto de novelos na mesa", w: 500, h: 726 },
+        "Nesta vídeo-aula, Ananda compartilha a técnica do Conto Expressão, desenvolvida por Claudine Bernardes e apresentada no livro Contos que Curam, do qual Ananda é coautora.\n\nAliados aos fazeres têxteis, pequenos contos e histórias tornam-se pontes de conexão com o universo lúdico infantil, estimulando a imaginação, a expressão das emoções, o desenvolvimento de habilidades socioemocionais e o fortalecimento dos vínculos afetivos.\n\nUma maneira sensível e criativa de integrar o contar histórias ao fazer com as mãos.",
+      imagem: { src: "/img/costura-afetiva/ananda-conto.webp", alt: "Ananda com a fita métrica no pescoço, contando uma história atrás da mesa cheia de novelos, tesouras e alfineteiros", w: 900, h: 975, pos: "50% 22%" },
     },
     {
       titulo: "PAP de 4 atividades avançadas",
       texto:
         "Passo a passo em PDF de quatro atividades avançadas para você aplicar com os alunos depois do curso.",
-      imagem: { src: "/img/costura-afetiva/bonus-gatos.webp", alt: "Duas almofadas de gato costuradas em tecido preto, vermelho e listrado", w: 500, h: 283 },
+      imagem: { src: "/img/costura-afetiva/menino-gato.webp", alt: "Menino sentado no chão abraçando a almofada de gato listrada que costurou", w: 820, h: 958, pos: "50% 42%" },
     },
   ],
   paraQuemSim: [
@@ -190,7 +203,7 @@ export const costuraCriancas: Curso = {
       nome: "Carla Pivoto",
       detalhe: "Arquiteta e professora de costura",
       texto:
-        "Este curso é a realização de um sonho. Eu tinha medo de pegar em agulha com as crianças e agora vejo que é possível, comecei com meu filho de 4 anos. Quero voltar e mostrar minhas turmas!",
+        "Este curso é a realização de um sonho. Eu tinha medo de pegar em agulha com as crianças e agora vejo que é possível, comecei com meu filho de 4 anos. Quero agora montar minhas turmas no meu ateliê.",
       avatar: "/img/dep-carla-pivoto-2.webp",
     },
     {
@@ -208,10 +221,19 @@ export const costuraCriancas: Curso = {
       avatar: "/img/dep-regina-caram.webp",
     },
   ],
-  bioChamada: "Ser mãe da Rosa, Lira e Aurora é a sua missão primordial.",
+  bioChamada: "Ser mãe da Rosa, Lira e Aurora é a sua ~missão primordial~.",
+  /* Bio reescrita pela Ananda em 14/12/2026. */
+  bioLista: [
+    "Graduada em Belas Artes e Estilismo pela UFMG",
+    "Especialista em Design de Moda pelo SENAI CETIQT",
+    "Arteterapeuta junguiana",
+    "Criadora das marcas Botões e Botõeszinhos, atuantes no mercado desde 1998",
+    "Figurinista de teatro, música e dança",
+    "Professora de modelagem e costura para adultos e crianças",
+  ],
   bio: [
-    "Graduada em Belas Artes e Estilismo na UFMG, especialista em Design de Moda pelo SENAI CETIQT e arteterapeuta. Criou as marcas de roupa Botões e Botõeszinhos, atuantes no mercado desde 1998, e atua como figurinista para teatro, grupos musicais e de dança desde então.",
-    "Começou a dar aulas de modelagem e costura no seu ateliê, para adultos e crianças, porque descobriu que essa é a missão que está no seu DNA e no das suas ancestrais. Inspirando mulheres a se reconectarem com os fazeres manuais e as crianças a se desenvolverem de maneira mais integral pela costura, vem incluindo contos e dinâmicas curativas nesses processos.",
+    "Movida pelo **propósito** que carrega no DNA e na história de suas ancestrais, dedica-se ao ensino da costura e dos trabalhos manuais como ferramenta de desenvolvimento humano.",
+    "Seu trabalho integra os fazeres manuais, a criatividade e as práticas arteterapêuticas. **Promove a reconexão das mulheres com os saberes manuais ancestrais e o desenvolvimento integral das crianças por meio da costura afetiva.**",
   ],
   /* A página original não tinha FAQ. Estas respostas saem do próprio
      texto da página (100% online, vitalício, certificado, suporte). */
@@ -257,14 +279,17 @@ export const costuraCriancas: Curso = {
     acesso: "Acesso vitalício",
     garantiaDias: GARANTIA,
     botao: "Sim! Quero encantar as crianças com a costura",
+    /* Lista revisada pela Ananda em 14/12/2026. */
     inclui: [
       "Acesso vitalício ao curso Costura Afetiva para Crianças",
+      "Aula introdutória: O fazer manual na infância",
       "15 módulos com vídeo-aulas passo a passo",
+      "Brincadeiras Têxteis — aulas extras de manuseio de material têxtil para criar brinquedos e objetos por meio de amarração",
       "Moldes em PDF de todas as atividades",
-      "Bônus 1: aula com curadoria de conteúdos relacionados",
-      "Bônus 2: conto expressão nas aulas de costura",
-      "Bônus 3: passo a passo de 4 atividades avançadas em PDF",
-      "Suporte via WhatsApp e grupo de alunas",
+      "Bônus 1: aula Entre fios, saberes e descobertas",
+      "Bônus 2: aula Costurando histórias e emoções",
+      "Bônus 3: PAP de 4 atividades avançadas em PDF",
+      "Suporte via WhatsApp",
       "Certificado de participação, 30 horas",
     ],
   },

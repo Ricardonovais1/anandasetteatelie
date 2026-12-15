@@ -665,7 +665,7 @@ export function OfertaBloco({
   topo,
 }: ComTema & {
   oferta: Oferta;
-  titulo?: string;
+  titulo?: React.ReactNode;
   /** Ornamento no alto da seção, já sobre o fundo dela (ex.: a faixa em
    *  zigue-zague da Costura Afetiva). Fica dentro da seção para não criar
    *  emenda com o brilho do fundo. */

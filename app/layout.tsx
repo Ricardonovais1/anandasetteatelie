@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
+import { Playfair_Display, DM_Sans, Sacramento } from "next/font/google";
 import Cookies from "@/components/site/Cookies";
 import "./globals.css";
 
@@ -16,6 +16,15 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "700"],
   display: "swap",
   variable: "--font-dmsans",
+});
+
+/* Cursiva monolinha, como uma linha de costura: só para destacar
+   palavras soltas (classe `.cursiva`), nunca para texto corrido. */
+const sacramento = Sacramento({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-sacramento",
 });
 
 const site = "https://anandasette.com.br";
@@ -104,7 +113,7 @@ export default function RootLayout({
        o DOM muda antes de o React hidratar, o que não é um problema. */
     <html
       lang="pt-BR"
-      className={`${playfair.variable} ${dmSans.variable}`}
+      className={`${playfair.variable} ${dmSans.variable} ${sacramento.variable}`}
       suppressHydrationWarning
     >
       <head>

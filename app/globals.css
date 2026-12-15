@@ -60,6 +60,7 @@
 
   --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
+  --font-cursiva: var(--font-sacramento), "Segoe Script", cursive;
 
   --radius-hoop: 50%;
 }
@@ -320,6 +321,42 @@
   .zz-azul { --zz: var(--color-af-azul); }
   .zz-amarelo { --zz: var(--color-af-amarelo); }
   .zz-rosa { --zz: var(--color-af-rosa); }
+
+  /* Palavra em destaque, na cursiva. A Sacramento tem o olho pequeno:
+     sobe o corpo para casar com a Playfair e com a DM Sans ao lado. */
+  .cursiva {
+    font-family: var(--font-cursiva);
+    font-style: normal;
+    font-weight: 400;
+    font-size: 1.5em;
+    line-height: 0.7;
+    letter-spacing: 0;
+    color: var(--cursiva, var(--color-tijolo));
+    padding-inline: 0.04em;
+  }
+
+  /* Retalho alinhavado: delimita um trecho do texto como um pedaço de
+     tecido pregado na página, com o ponto de costura por dentro. */
+  .retalho {
+    position: relative;
+    background: var(--retalho, var(--color-af-amarelo-pale));
+    border-radius: 0.9rem;
+  }
+  .retalho::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1.5px dashed color-mix(in oklab, var(--color-tijolo) 38%, transparent);
+    border-radius: 0.55rem;
+    pointer-events: none;
+  }
+
+  /* Barrado de retalhos com a barra picotada (tesoura de picotar). */
+  .barrado {
+    --picote: 14px;
+    -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--picote) 100%;
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--picote) 100%;
+  }
 
   /* Cartão de papel */
   .card-paper {

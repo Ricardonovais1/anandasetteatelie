@@ -28,24 +28,27 @@ import {
   OutroCurso,
 } from "@/components/venda/Partes";
 import { costuraCriancas as curso, modelagem } from "@/components/venda/dados";
+import type { Imagem } from "@/components/venda/tipos";
 
 const tema = curso.tema;
 
-/* Fotos da página antiga (WordPress, 2020), em public/img/costura-afetiva/.
-   As fotos das atividades e dos bônus ficam em `dados.ts`, junto do texto. */
+/* Fotos em public/img/costura-afetiva/. As da página antiga (2020) foram
+   trocadas pelas novas da Ananda em 14/12/2026; as fotos das atividades e
+   dos bônus ficam em `dados.ts`, junto do texto. */
 const fotos = {
-  anandaESofia: {
-    src: "/img/costura-afetiva/ananda-e-sofia.webp",
-    alt: "Ananda e uma menina riscando um molde sobre o tecido na mesa do ateliê",
-    w: 1400,
-    h: 829,
+  meninaCosturando: {
+    src: "/img/costura-afetiva/menina-costurando.webp",
+    alt: "Menina concentrada costurando um botão num quadradinho de feltro, com o jogo da velha bordado em feltro na mesa",
+    w: 900,
+    h: 1200,
+    pos: "50% 40%",
   },
-  dispositivos: {
-    src: "/img/costura-afetiva/mockup-dispositivos.webp",
-    alt: "O curso aberto num computador, num tablet e num celular",
-    w: 1400,
-    h: 1050,
-  },
+  /* As três telas do mockup do "Como funciona". */
+  telas: [
+    { src: "/img/costura-afetiva/bonecas-amarracao.webp", alt: "", w: 1100, h: 848 },
+    { src: "/img/costura-afetiva/menina-bordado.webp", alt: "", w: 820, h: 1093, pos: "50% 70%" },
+    { src: "/img/costura-afetiva/menina-costurando.webp", alt: "", w: 900, h: 1200, pos: "50% 60%" },
+  ] as [Imagem, Imagem, Imagem],
   almofada: {
     src: "/img/costura-afetiva/almofada-arco-iris.webp",
     alt: "Menina sorrindo com a almofada de arco-íris que costurou",
@@ -58,19 +61,19 @@ const fotos = {
     w: 500,
     h: 375,
   },
-  bastidor: {
-    src: "/img/costura-afetiva/bastidor-crescer.webp",
-    alt: "Bastidor com retalhos costurados e a palavra “crescer” bordada",
-    w: 800,
-    h: 883,
+  meninas: {
+    src: "/img/costura-afetiva/meninas-monstrinhos.webp",
+    alt: "Três meninas sorrindo com os monstrinhos de feltro que costuraram, diante da parede de carretéis de linha",
+    w: 900,
+    h: 1009,
   },
   ananda: {
-    src: "/img/costura-afetiva/ananda-maquina.webp",
-    alt: "Ananda Sette sorrindo atrás de uma máquina de costura antiga e uma pilha de tecidos",
-    w: 360,
-    h: 360,
+    src: "/img/costura-afetiva/ananda-retrato.webp",
+    alt: "Ananda Sette sorrindo, com um colar de olhos gregos costurados em tecido",
+    w: 640,
+    h: 640,
   },
-};
+} satisfies Record<string, Imagem | Imagem[]>;
 
 export const metadata: Metadata = {
   title: "Costura Afetiva para Crianças — curso online de costura na infância",
@@ -82,7 +85,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     title: "Costura Afetiva para Crianças — costurar é crescer",
     description:
-      "Plantar a semente da costura e das poéticas manuais nos corações das crianças. Curso 100% online, 15 módulos, acesso vitalício.",
+      "Plantar a semente da costura e das poéticas manuais nos corações. Curso 100% online, 15 módulos, acesso vitalício.",
     images: [{ url: "/og/costura-afetiva-para-criancas.jpg", width: 1200, height: 630, alt: "Ateliê Ananda Sette" }],
   },
 };
@@ -97,20 +100,22 @@ export default function CosturaAfetivaParaCriancas() {
 
         <ParaQuemAzul texto={curso.paraQuem.texto} prerequisito={curso.paraQuem.prerequisito} />
 
-        {curso.sobre && <SobreComFoto prosa={curso.sobre} foto={fotos.anandaESofia} />}
+        {curso.sobre && <SobreComFoto prosa={curso.sobre} foto={fotos.meninaCosturando} />}
 
-        {curso.comoFunciona && <ComoFuncionaComFoto prosa={curso.comoFunciona} foto={fotos.dispositivos} />}
+        {curso.comoFunciona && <ComoFuncionaComFoto prosa={curso.comoFunciona} fotos={fotos.telas} />}
 
-        <CitacaoOcre texto="Aulas de costura desenvolvem nas crianças o estado contemplativo e a beleza de viver o tempo presente." />
+        <CitacaoOcre texto="Aulas de costura desenvolvem nas crianças o estado contemplativo e a beleza de viver mais a ~presença~." />
 
-        <AtividadesCartoes
-          titulo={curso.tituloModulos}
-          intro={curso.introModulos}
-          itens={curso.modulos.slice(0, 4)}
-        />
+        <AtividadesCartoes titulo={curso.tituloModulos} itens={curso.modulos.slice(0, 4)} />
         <FaixaMoldes itens={curso.modulos.slice(4)} />
 
-        <EsperarComFoto esperar={curso.esperar} atuacao={curso.atuacao} foto={fotos.almofada} />
+        <EsperarComFoto
+          titulo="Com o curso você vai:"
+          esperar={curso.esperar}
+          atuacao={curso.atuacao}
+          foto={fotos.almofada}
+          legenda="Mais linhas e agulhas, menos telas!"
+        />
 
         <BeneficiosComFoto
           titulo={curso.beneficios.titulo}
@@ -118,7 +123,12 @@ export default function CosturaAfetivaParaCriancas() {
           foto={fotos.rosaNaMaquina}
         />
 
-        <OCursoTemBastidor nome={curso.nome} itens={curso.oQueTem} foto={fotos.bastidor} />
+        <OCursoTemBastidor
+          nome={curso.nome}
+          itens={curso.oQueTem}
+          foto={fotos.meninas}
+          citacao={{ texto: "A infância é um chão que pisamos a vida inteira", autor: "Lya Luft" }}
+        />
 
         <BonusComFoto itens={curso.bonus} />
 
@@ -130,7 +140,11 @@ export default function CosturaAfetivaParaCriancas() {
           tema={tema}
           oferta={curso.oferta}
           topo={<FaixaZigZag />}
-          titulo="O método completo, com os bônus, para sempre"
+          titulo={
+            <>
+              O método completo, com os bônus, <span className="cursiva [--cursiva:var(--color-tijolo-cl)]">para sempre</span>
+            </>
+          }
         />
 
         <Garantia

@@ -40,12 +40,23 @@ export type Modulo = {
   imagem?: Imagem;
 };
 
-export type Imagem = { src: string; alt: string; w: number; h: number };
+export type Imagem = {
+  src: string;
+  alt: string;
+  w: number;
+  h: number;
+  /** object-position quando a foto é cortada para caber (ex.: "20% 50%"). */
+  pos?: string;
+  /** Recorte sem fundo (PNG/WebP com transparência): aparece inteiro. */
+  recorte?: boolean;
+};
 
 export type Bonus = {
   titulo: string;
+  subtitulo?: string;
+  /** Parágrafos separados por linha em branco ("\n\n"). */
   texto: string;
-  imagem?: { src: string; alt: string; w: number; h: number };
+  imagem?: Imagem;
 };
 
 export type Depoimento = {
@@ -61,8 +72,19 @@ export type DepoimentoVideo = { nome: string; vimeo: string; titulo: string };
 
 export type Pergunta = { pergunta: string; resposta: string };
 
-/** Bloco de texto corrido da página (o "sobre o que é este curso"). */
-export type Prosa = { titulo: string; paragrafos: string[]; destaque?: string };
+/** Bloco de texto corrido da página (o "sobre o que é este curso").
+ *
+ *  Nas páginas que usam `Rico`, os textos aceitam duas marcações:
+ *  **negrito** e ~cursiva~ (a palavra em destaque na letra cursiva). */
+export type Prosa = {
+  titulo: string;
+  paragrafos: string[];
+  /** Lista que vem depois dos parágrafos. */
+  lista?: string[];
+  /** Frase de fechamento, depois da lista. */
+  fecho?: string;
+  destaque?: string;
+};
 
 export type Curso = {
   slug: string;
@@ -96,6 +118,8 @@ export type Curso = {
   depoimentos: Depoimento[];
   depoimentosVideo?: DepoimentoVideo[];
   bio: string[];
+  /** Formação e atuação, em tópicos, antes do texto da bio. */
+  bioLista?: string[];
   bioChamada: string;
   faq: Pergunta[];
   oferta: Oferta;
