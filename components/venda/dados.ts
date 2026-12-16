@@ -100,7 +100,7 @@ export const costuraCriancas: Curso = {
       titulo: "Atividades-chave",
       texto:
         "15 atividades essenciais detalhadas em vídeo-aulas, que cada professor pode desdobrar nas próprias criações.",
-      imagem: { src: "/img/costura-afetiva/bolsa-criativa.webp", alt: "Bolsa de algodão cru com aplicações de tecido estampado: árvore, casinha e círculos", w: 510, h: 440, recorte: true },
+      imagem: { src: "/img/costura-afetiva/bolsa-criativa-2.webp", alt: "Bolsa de algodão cru com aplicações de tecido estampado: árvore, casinha e círculos", w: 510, h: 440, recorte: true },
     },
     {
       titulo: "Aprender brincando",
@@ -116,7 +116,7 @@ export const costuraCriancas: Curso = {
       titulo: "Criatividade",
       texto:
         "A costura convida a criança a experimentar, imaginar e transformar. Entre cores, fios e tecidos, ela descobre novas possibilidades, expressa sua individualidade e desenvolve a confiança em sua própria capacidade de criar.",
-      imagem: { src: "/img/costura-afetiva/meadas.webp", alt: "Monte de meadas de linha colorida enroladas em prendedores de madeira", w: 582, h: 564, recorte: true },
+      imagem: { src: "/img/costura-afetiva/meadas-2.webp", alt: "Monte de meadas de linha colorida enroladas em prendedores de madeira", w: 582, h: 564, recorte: true },
     },
     {
       titulo: "Moldes",

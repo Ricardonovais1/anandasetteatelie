@@ -50,7 +50,7 @@ const fotos = {
     { src: "/img/costura-afetiva/menina-costurando.webp", alt: "", w: 900, h: 1200, pos: "50% 60%" },
   ] as [Imagem, Imagem, Imagem],
   almofada: {
-    src: "/img/costura-afetiva/almofada-arco-iris.webp",
+    src: "/img/costura-afetiva/almofada-arco-iris-2.webp",
     alt: "Menina sorrindo com a almofada de arco-íris que costurou",
     w: 553,
     h: 571,

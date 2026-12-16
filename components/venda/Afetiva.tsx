@@ -207,6 +207,10 @@ export function AfetivaHero({ curso }: { curso: Curso }) {
             </h1>
           </div>
 
+          {/* Só no celular: o zigue-zague de quatro cores entre o título e o
+              vídeo, de ponta a ponta da tela (desfaz o respiro do container). */}
+          <FaixaZigZag className="-mx-6 -my-3 sm:hidden" />
+
           <div className="relative lg:col-span-6 lg:row-span-2 lg:self-center">
             {curso.vimeo && (
               <div
