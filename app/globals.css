@@ -322,13 +322,15 @@
   .zz-amarelo { --zz: var(--color-af-amarelo); }
   .zz-rosa { --zz: var(--color-af-rosa); }
 
-  /* Palavra em destaque, na cursiva. A Sacramento tem o olho pequeno:
-     sobe o corpo para casar com a Playfair e com a DM Sans ao lado. */
+  /* Palavra em destaque, na cursiva. A Sacramento tem o olho pequeno: o
+     corpo do "o" e do "a" mede 0,24 da letra, contra 0,52 na Playfair e
+     na DM Sans. Em 2em as minúsculas ficam da mesma altura das do texto
+     ao lado (a Ananda pediu assim em 15/12/2026; antes era 1,5em). */
   .cursiva {
     font-family: var(--font-cursiva);
     font-style: normal;
     font-weight: 400;
-    font-size: 1.5em;
+    font-size: 2em;
     line-height: 0.7;
     letter-spacing: 0;
     color: var(--cursiva, var(--color-tijolo));

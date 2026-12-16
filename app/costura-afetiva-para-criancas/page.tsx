@@ -142,7 +142,7 @@ export default function CosturaAfetivaParaCriancas() {
           topo={<FaixaZigZag />}
           titulo={
             <>
-              O método completo, com os bônus, <span className="cursiva [--cursiva:var(--color-tijolo-cl)]">para sempre</span>
+              O método completo, com os bônus, <span className="cursiva inline-block pb-[0.35em] [--cursiva:var(--color-tijolo-cl)]">para sempre</span>
             </>
           }
         />

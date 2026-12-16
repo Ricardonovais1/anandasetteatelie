@@ -470,7 +470,7 @@ export function ComoFuncionaComFoto({ prosa, fotos }: { prosa: Prosa; fotos: [Im
               </ul>
             )}
             {prosa.fecho && (
-              <p data-reveal className="retalho mt-8 px-7 py-6 font-display text-[1.2rem] leading-snug text-verde [--retalho:var(--color-linho)]">
+              <p data-reveal className="retalho mt-8 px-7 py-6 font-display text-[1.2rem] leading-[1.65] text-verde [--retalho:var(--color-linho)]">
                 <Rico texto={prosa.fecho} />
               </p>
             )}
@@ -913,7 +913,7 @@ export function ProfessoraBastidor({ curso, foto }: { curso: Curso; foto: Imagem
             <h2 data-reveal className="display-l mt-5">
               Ananda Sette
             </h2>
-            <p data-reveal style={atraso(80)} className="mt-4 max-w-[44ch] font-display text-[1.25rem] italic leading-snug text-tijolo">
+            <p data-reveal style={atraso(80)} className="mt-4 max-w-[44ch] font-display text-[1.25rem] italic leading-[1.65] text-tijolo">
               <Rico texto={curso.bioChamada} />
             </p>
             <Ziguezague cor={cores[3]} className="mt-7 w-16" />
